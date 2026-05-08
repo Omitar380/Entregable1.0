@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Examen de omar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Contenedor principal de la aplicación -->
+    <div class="container">
+        <!-- 1. Pantalla de Bienvenida -->
+        <!-- Esta pantalla se muestra primero cuando el usuario abre la página -->
+        <div id="welcome-screen" class="screen active">
+            <h1>Bienvenido al examen de Omar </h1>
+            <p>Pondre a prueba tus conocimientos</p>
+            <p class="ranking-text">Mejor Puntaje Histórico: <span id="best-score-display">0</span></p>
+            <!-- Botón para iniciar el quiz -->
+            <button id="btn-start" class="btn-primary">Comenzar Trivia</button>
+        </div>
+
+        <!-- 2. Pantalla de Preguntas -->
+        <!-- Esta pantalla se muestra después de presionar el botón de comenzar -->
+        <div id="quiz-screen" class="screen hidden">
+            <div class="header-quiz">
+                <!-- Contador de preguntas y temporizador -->
+                <span id="question-counter">Pregunta 1/10</span>
+                <div class="timer-container">
+                    <span>⏱ <span id="time-left">10</span>s</span>
+                    <!-- Botón que añade tiempo pero reduce puntos -->
+                    <button id="btn-extra-time" class="btn-small">Dar +20s (-5 pts)</button>
+                </div>
+            </div>
+            
+            <!-- Aquí aparece el texto de la pregunta actual -->
+            <h2 id="question-text">Texto de la pregunta</h2>
+            
+            <!-- Aquí se inyectan las opciones de respuesta con JavaScript -->
+            <div id="options-container" class="options-grid">
+                <!-- Los botones se inyectan desde JS -->
+            </div>
+
+            <!-- Mensaje de feedback para respuesta correcta o incorrecta -->
+            <div id="feedback-message" class="hidden"></div>
+            
+            <!-- Botón para ir a la siguiente pregunta -->
+            <button id="btn-next" class="btn-secondary hidden">Siguiente</button>
+        </div>
+
+        <!-- 3. Pantalla de Resultados -->
+        <!-- Se muestra al finalizar todas las preguntas -->
+        <div id="result-screen" class="screen hidden">
+            <h2>Tu Resultado Final</h2>
+            <div class="score-circle">
+                <span id="final-score">0</span> pts
+            </div>
+            <h3 id="level-title">Tu nivel</h3>
+            <p id="motivational-message">Mensaje: </p>
+            <!-- Botón para reiniciar el quiz y volver a comenzar -->
+            <button id="btn-restart" class="btn-primary">Quieres Jugar otra vez</button>
+        </div>
+    </div>
+
+    <!-- Incluimos el archivo JavaScript que controla el juego -->
+    <script src="script.js"></script>
+</body>
+</html>
